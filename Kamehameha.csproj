@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>Kamehameha</AssemblyName>
+    <RootNamespace>Kamehameha</RootNamespace>
+    <!-- Output the DLL one level up so BepInEx picks it up; source lives in src/ -->
+    <OutputPath>../</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <BepInExDir>C:\Users\Ares.Voth\AppData\Roaming\Thunderstore Mod Manager\DataFolder\MageArena\profiles\Default\BepInEx</BepInExDir>
+    <PluginsDir>$(BepInExDir)\plugins</PluginsDir>
+    <GameManagedDir>C:\Program Files (x86)\Steam\steamapps\common\Mage Arena\MageArena_Data\Managed</GameManagedDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx"            HintPath="$(BepInExDir)\core\BepInEx.dll"         Private="false" />
+    <Reference Include="0Harmony"           HintPath="$(BepInExDir)\core\0Harmony.dll"         Private="false" />
+    <Reference Include="BlackMagicAPI"      HintPath="$(PluginsDir)\D1GQ-BlackMagicAPI\BlackMagicAPI\BlackMagicAPI.dll" Private="false" />
+
+    <Reference Include="UnityEngine"                        HintPath="$(GameManagedDir)\UnityEngine.dll"                        Private="false" />
+    <Reference Include="UnityEngine.CoreModule"             HintPath="$(GameManagedDir)\UnityEngine.CoreModule.dll"             Private="false" />
+    <Reference Include="UnityEngine.AudioModule"            HintPath="$(GameManagedDir)\UnityEngine.AudioModule.dll"            Private="false" />
+    <Reference Include="UnityEngine.PhysicsModule"          HintPath="$(GameManagedDir)\UnityEngine.PhysicsModule.dll"          Private="false" />
+    <Reference Include="UnityEngine.UnityWebRequestModule"  HintPath="$(GameManagedDir)\UnityEngine.UnityWebRequestModule.dll"  Private="false" />
+    <Reference Include="UnityEngine.UnityWebRequestAudioModule" HintPath="$(GameManagedDir)\UnityEngine.UnityWebRequestAudioModule.dll" Private="false" />
+    <Reference Include="UnityEngine.ParticleSystemModule"   HintPath="$(GameManagedDir)\UnityEngine.ParticleSystemModule.dll"   Private="false" />
+
+    <Reference Include="Assembly-CSharp"   HintPath="$(GameManagedDir)\Assembly-CSharp.dll"   Private="false" />
+    <Reference Include="FishNet.Runtime"   HintPath="$(GameManagedDir)\FishNet.Runtime.dll"   Private="false" />
+  </ItemGroup>
+
+</Project>
